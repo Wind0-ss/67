@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>67 Motion Clicker</title>
+    <meta name="description" content="A meme clicker game. Press A/D or ←/→ to raise hands and score!">
+    <link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header / Score -->
+        <header class="header">
+            <div class="score-container" id="score-container">
+                <span id="score-counter" class="score-counter">0</span>
+                <span class="score-label">MOVES</span>
+            </div>
+            <!-- Player Badge -->
+            <div class="player-badge" id="player-badge">
+                <div class="badge-avatar-preview" id="badge-avatar-preview">
+                    <img src="c1.png" alt="Player Avatar">
+                </div>
+                <span class="badge-name" id="badge-name">Guest</span>
+            </div>
+        </header>
+
+        <!-- Main Character Area (Hands Only) -->
+        <main class="character-area" id="character-area">
+            <div class="character-wrapper" id="character-wrapper">
+                <!-- Center Character -->
+                <img id="main-character" src="c1.png" alt="Character" class="main-character">
+
+                <!-- Hands Images -->
+                <img id="hand-left" src="open-the-palm-of-the-hand-isolated-png.webp" class="hand hand-left" alt="Left Hand">
+                <img id="hand-right" src="open-the-palm-of-the-hand-isolated-png.webp" class="hand hand-right" alt="Right Hand">
+            </div>
+
+            <div class="hint" id="hint-text">Press <kbd>A</kbd> / <kbd>←</kbd> to raise left hand · <kbd>D</kbd> / <kbd>→</kbd> for right hand</div>
+        </main>
+
+        <!-- Touch Zones for Mobile (Overlay) -->
+        <div id="touch-zone-left" class="touch-zone left"></div>
+        <div id="touch-zone-right" class="touch-zone right"></div>
+
+        <!-- Bottom Buttons -->
+        <div class="bottom-buttons">
+            <button id="leaderboard-btn" class="action-btn leaderboard-btn">🏆 Leaderboard</button>
+            <button id="avatar-btn" class="action-btn avatar-btn">👤 Avatar</button>
+        </div>
+
+        <!-- Leaderboard Panel -->
+        <div id="leaderboard-panel" class="panel-overlay hidden">
+            <div class="panel-box leaderboard-box">
+                <div class="panel-header">
+                    <h2>🏆 Global Ranking</h2>
+                    <button id="close-leaderboard-btn" class="close-btn">&times;</button>
+                </div>
+                <div class="panel-body">
+                    <ul id="leaderboard-list">
+                        <li class="loading">Loading...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avatar Selection Panel -->
+        <div id="avatar-panel" class="panel-overlay hidden">
+            <div class="panel-box avatar-box">
+                <div class="panel-header">
+                    <h2>👤 Player Profile</h2>
+                    <button id="close-avatar-btn" class="close-btn">&times;</button>
+                </div>
+                <div class="panel-body">
+                    <!-- Nickname input -->
+                    <div class="profile-input-group">
+                        <label for="nickname-input" class="panel-label">YOUR NICKNAME</label>
+                        <input type="text" id="nickname-input" class="nickname-input" placeholder="Enter nickname..." maxlength="15">
+                    </div>
+
+                    <!-- Avatar selector -->
+                    <label class="panel-label">CHOOSE AVATAR</label>
+                    <div class="avatar-grid">
+                        <div class="avatar-option active" data-avatar="cat">
+                            <div class="avatar-preview-box">
+                                <img src="c1.png" alt="67 Cat">
+                            </div>
+                            <span class="avatar-name">67 Cat</span>
+                        </div>
+                        <div class="avatar-option" data-avatar="steve">
+                            <div class="avatar-preview-box steve-crop-preview">
+                                <img src="steve.png" alt="Steve">
+                            </div>
+                            <span class="avatar-name">Steve (MC)</span>
+                        </div>
+                        <div class="avatar-option" data-avatar="koreacat">
+                            <div class="avatar-preview-box">
+                                <img src="koreacat_idle.png" alt="Korea Cat">
+                            </div>
+                            <span class="avatar-name">Korea Cat</span>
+                        </div>
+                        <div class="avatar-option" data-avatar="chillguy">
+                            <div class="avatar-preview-box chillguy-crop-preview">
+                                <img src="chillguy_idle.png" alt="Chill Guy">
+                            </div>
+                            <span class="avatar-name">Chill Guy</span>
+                        </div>
+                        <div class="avatar-option" data-avatar="musclefrog">
+                            <div class="avatar-preview-box musclefrog-crop-preview">
+                                <img src="musclefrog_idle.png" alt="Muscle Frog">
+                            </div>
+                            <span class="avatar-name">Muscle Frog</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js?v=14"></script>
+</body>
+</html>
